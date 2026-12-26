@@ -1,0 +1,343 @@
+/* Arial, as wide and as high as the real letters. Without it every line of the first words would move once those arrive. */
+@font-face {
+	font-family: 'Geologica Stand-in';
+	font-weight: 100 599;
+	src: local('Arial'), local('ArialMT');
+	size-adjust: 109.5%;
+	ascent-override: 89.0%;
+	descent-override: 25.1%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geologica Stand-in';
+	font-weight: 100 599;
+	src: local('Arial'), local('ArialMT');
+	unicode-range: U+0020-002F, U+003A-0040, U+00A0, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2018-201E, U+2026;
+	size-adjust: 92.5%;
+	ascent-override: 105.4%;
+	descent-override: 29.7%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geologica Stand-in';
+	font-weight: 600 900;
+	src: local('Arial Bold'), local('Arial-BoldMT');
+	size-adjust: 105%;
+	ascent-override: 92.9%;
+	descent-override: 26.2%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geologica Stand-in';
+	font-weight: 600 900;
+	src: local('Arial Bold'), local('Arial-BoldMT');
+	unicode-range: U+0020-002F, U+003A-0040, U+00A0, U+00AB, U+00B7, U+00BB, U+2013-2014, U+2018-201E, U+2026;
+	size-adjust: 89%;
+	ascent-override: 109.6%;
+	descent-override: 30.9%;
+	line-gap-override: 0%;
+}
+
+:root {
+	--chalk: #eef1e6;
+	--chalk-soft: #c9d0c4;
+	--enamel: #17201c;
+	--ink: #1c2622;
+	--ink-soft: #4a5650;
+	--ink-faint: #5f6a64;
+	--paper: #ebece9;
+	--straw: #e9c46a;
+	--bronze: #c26a3c;
+	--violet: #8a5fa3;
+	--blue: #3f78b5;
+	--edge: max(clamp(1.25rem, 3.4vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
+	--fast: 0.18s;
+	--slow: 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+/*
+ * An iPhone shows the page under its clock and behind its floating bar as well. `--rim` is how much further the scene reaches there.
+ * Safari cuts off whatever sticks to the screen, unless something on the page is blended: one white pixel, multiplied, does it unseen.
+ */
+:root {
+	--bars: 0rem;
+	--sight: 100lvh;
+	--rim: var(--bars);
+}
+
+/* On a phone that lies on its side the browser's bars take a third of the height: the scene is framed for what is always in sight. */
+@media (orientation: landscape) {
+	:root {
+		--sight: 100svh;
+		--rim: calc(100lvh - 100svh + var(--bars));
+	}
+}
+
+@supports (-webkit-touch-callout: none) {
+	:root {
+		--bars: 4.5rem;
+	}
+
+	body::before {
+		content: '';
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 1px;
+		height: 1px;
+		background: #fff;
+		mix-blend-mode: multiply;
+	}
+}
+
+html {
+	background: var(--enamel);
+	color: var(--chalk);
+	font: 400 clamp(1rem, 0.95rem + 0.2vw, 1.125rem) / 1.5 'Geologica Variable', 'Geologica Stand-in', system-ui, sans-serif;
+	font-variation-settings: 'CRSV' 0;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* What a browser shows beyond the end of the page is paper too. */
+html.live:has(header.ink) {
+	background: var(--paper);
+}
+
+/* With the 3D scene the picture travels, not the page. */
+html:not(.live) {
+	scroll-behavior: smooth;
+}
+
+body {
+	min-width: 18rem;
+	overflow-x: clip;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Safari 15 */
+@supports not (overflow-x: clip) {
+	body {
+		overflow-x: hidden;
+	}
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+h1,
+h2,
+h3 {
+	text-shadow: 0 0 1.5rem rgb(14 21 18 / 0.45);
+}
+
+.sheet :is(h1, h2, h3),
+.turn h2 {
+	text-shadow: none;
+}
+
+p,
+li,
+dd {
+	text-wrap: pretty;
+	overflow-wrap: break-word;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 3px solid var(--straw);
+	outline-offset: 4px;
+	border-radius: 2px;
+}
+
+::selection {
+	background: var(--straw);
+	color: var(--ink);
+}
+
+/* Diameters and dimensions are lettered the way drawings are: light and slanted. */
+.lettering {
+	font-weight: 300;
+	font-variation-settings:
+		'slnt' -12,
+		'CRSV' 0;
+	font-feature-settings: 'tnum';
+}
+
+/* Bare steel that takes on heat colours, straw to blue, when you touch it. */
+.steel {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.25rem;
+	padding: 0.4rem 1.6rem;
+	border-radius: 3px;
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--ink);
+	background: linear-gradient(100deg, #f4f6ee 0 34%, var(--straw) 46%, var(--bronze) 58%, var(--violet) 72%, var(--blue) 88%) 0 0 / 320% 100%;
+	transition:
+		background-position 0.7s cubic-bezier(0.3, 0.6, 0.2, 1),
+		color 0.45s;
+}
+
+/* On paper it is blackened steel. Its colours are a little darker, so that white can be read on them. */
+.steel.black {
+	background-image: linear-gradient(100deg, var(--ink) 0 34%, var(--violet) 50%, #ad5b31 68%, #96641a 88%);
+	color: var(--chalk);
+}
+
+/* It is also hot while it is at work. */
+.steel:is(:focus-visible, [aria-disabled='true']) {
+	background-position: 96% 0;
+	color: #fff;
+}
+
+.plain {
+	display: inline-flex;
+	align-items: center;
+	min-height: 3.25rem;
+	font-weight: 500;
+}
+
+/* A link among other words. A finger needs more than the height of its letters, and padding would push those off their line. */
+.inline {
+	position: relative;
+	white-space: nowrap;
+}
+
+.inline::after {
+	content: '';
+	position: absolute;
+	inset: -0.75rem 0;
+}
+
+/* Fingers do not hover, and what they have tapped would stay hot. */
+@media (hover: hover) {
+	.steel:hover {
+		background-position: 96% 0;
+		color: #fff;
+	}
+
+	.plain:hover,
+	.inline:hover {
+		text-decoration-color: var(--straw);
+		text-decoration-thickness: 3px;
+	}
+}
+
+/* The paper slides over the workshop, or off it again. The header stays where it is. */
+::view-transition-group(root) {
+	animation: none;
+}
+
+::view-transition-image-pair(root) {
+	isolation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	mix-blend-mode: normal;
+	animation: none;
+}
+
+[data-turn='down']::view-transition-new(root) {
+	animation: rise 0.7s cubic-bezier(0.3, 0.7, 0.15, 1);
+}
+
+[data-turn='up']::view-transition-old(root) {
+	z-index: 1;
+	animation: rise 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) reverse forwards;
+}
+
+@keyframes rise {
+	from {
+		translate: 0 100%;
+	}
+}
+
+/* No WebGL, or no JavaScript: what only works with the 3D scene is not offered. */
+html:not(.live) .needs-3d {
+	display: none;
+}
+
+.unseen:not(:focus):not(:active) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media print {
+	:root {
+		--chalk: var(--ink);
+		--chalk-soft: var(--ink-soft);
+		--enamel: #fff;
+		--paper: #fff;
+		color-scheme: light;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-shadow: none;
+		break-after: avoid;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:not(.live) {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		animation: none !important;
+	}
+}

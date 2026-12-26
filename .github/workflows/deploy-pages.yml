@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -25,7 +23,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -33,15 +31,24 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_SITE: https://germanprogq.github.io/portfolio
+
+      # GitHub shows this page at any depth, so its links have to name the folder.
+      - name: Point the 404 page at /portfolio/
+        run: sed -i 's|href="/|href="/portfolio/|' build/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: build
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

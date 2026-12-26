@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Milky's face, 1024 units = 0.56 of the figure. Her right eye (picture left) is drawn, the other one is its mirror image, only the lamps are not mirrored.
+       The open face is visible, every other drawing is a hidden layer. `npm run build` turns each named layer into the atlas. -->
+  <defs>
+    <linearGradient id="g-lash" gradientUnits="userSpaceOnUse" x1="0" y1="408" x2="0" y2="628"><stop offset="0" stop-color="#402835"/><stop offset="1" stop-color="#3b1f2e"/></linearGradient>
+    <linearGradient id="g-iris" gradientUnits="userSpaceOnUse" x1="0" y1="458" x2="0" y2="668"><stop offset="0" stop-color="#331f35"/><stop offset="1" stop-color="#4c2f52"/></linearGradient>
+    <linearGradient id="g-dark" gradientUnits="userSpaceOnUse" x1="0" y1="462" x2="0" y2="588"><stop offset="0" stop-color="#613a73"/><stop offset="1" stop-color="#6b4080"/></linearGradient>
+    <linearGradient id="g-light" gradientUnits="userSpaceOnUse" x1="0" y1="556" x2="0" y2="670"><stop offset="0" stop-color="#a062ae"/><stop offset="1" stop-color="#c48cc9"/></linearGradient>
+    <linearGradient id="g-tongue" gradientUnits="userSpaceOnUse" x1="0" y1="741" x2="0" y2="858"><stop offset="0" stop-color="#ea8490"/><stop offset="1" stop-color="#f59ba3"/></linearGradient>
+    <linearGradient id="g-pupil" gradientUnits="userSpaceOnUse" x1="0" y1="532" x2="0" y2="582"><stop offset="0" stop-color="#613a73"/><stop offset="1" stop-color="#4b2b5a"/></linearGradient>
+    <linearGradient id="g-pupil-in" gradientUnits="userSpaceOnUse" x1="0" y1="530" x2="0" y2="595"><stop offset="0" stop-color="#5f3872"/><stop offset="1" stop-color="#6b4080"/></linearGradient>
+    <clipPath id="c-eye"><use href="#eye"/></clipPath>
+    <clipPath id="c-iris"><use href="#iris-in"/></clipPath>
+    <clipPath id="c-open"><use href="#mouth-open-in"/></clipPath>
+    <clipPath id="c-joy"><use href="#mouth-joy-in"/></clipPath>
+    <clipPath id="c-wow"><use href="#mouth-wow-in"/></clipPath>
+    <clipPath id="c-sip"><use href="#mouth-sip-in"/></clipPath>
+  </defs>
+
+  <g id="right-eye">
+    <path id="eye" fill="#eee0e0" d="M374 484C384 515 386 562 377 598C366 645 332 676 284 676C246 676 222 672 198 662C174 652 154 638 141 623C134 608 124 590 124 568C124 523 159 478 214 456C254 440 334 443 374 484Z"/>
+    <g clip-path="url(#c-eye)">
+      <path id="shade" fill="#ccb7be" d="M126 580C140 552 160 529 186 515C220 494 262 484 300 485C334 486 362 494 388 506L388 438L180 438L108 538Z"/>
+      <g id="iris-all">
+        <path id="iris" fill="url(#g-iris)" d="M276 454C336 454 376 502 376 562C376 629 334 674 278 674C220 674 176 627 176 560C176 502 216 454 276 454Z"/>
+        <path id="iris-in" fill="url(#g-dark)" d="M276 462C328 462 364 506 364 562C364 626 332 671.5 278 671.5C222 671.5 188 624 188 560C188 506 224 462 276 462Z"/>
+        <g clip-path="url(#c-iris)">
+          <path id="light" fill="url(#g-light)" d="M190 618C198 582 234 556 281 556C324 556 356 576 368 600C380 648 340 678 277 678C230 678 194 648 190 618Z"/>
+        </g>
+        <ellipse id="glow" fill="#e2b1dc" cx="284" cy="644" rx="50" ry="45" clip-path="url(#c-iris)"/>
+        <path id="pupil" fill="url(#g-pupil)" d="M282 530C300 534 312 550 312 566C312 586 299 600 282 600C265 600 252 586 252 566C252 550 264 534 282 530Z"/>
+        <path id="pupil-in" fill="url(#g-pupil-in)" d="M282 530C298 534 308 550 308 565C308 584 296 595 282 595C268 595 256 584 256 565C256 550 266 534 282 530Z"/>
+      </g>
+    </g>
+    <path id="lash-open" fill="url(#g-lash)" d="M383 499C377 479 367 463 353 451C362 454 370 459 377 465C355 434 314 412 260 412C230 412 206 418 187 427C177 426 167 422 159 415C159 424 162 431 167 437C147 448 130 463 117 480C106 482 95 481 84 477C88 486 95 493 104 498C95 511 89 522 84 531C76 535 67 537 58 536C65 546 74 555 85 561C108 576 126 595 141 623C139 603 130 590 130 570C130 534 156 495 198 475C222 463 250 456 280 456C318 458 350 478 383 499Z"/>
+    <g display="none">
+      <!-- open, half and closed share their nodes: the build draws the lids in between by moving node by node -->
+      <path id="lash-half" fill="url(#g-lash)" d="M388 552C380 540 366 526 349 514C357 514 365 515 372 518C344 503 304 498 262 499C234 500 208 505 188 513C178 512 167 507 159 500C160 510 163 517 168 523C150 531 132 541 118 553C107 553 96 551 86 545C90 555 97 563 106 568C98 574 91 580 86 586C78 589 68 589 58 586C65 597 75 605 87 610C103 617 117 624 128 634C131 624 131 614 131 604C146 580 176 562 206 553C228 547 250 545 276 545C318 545 356 546 388 552Z"/>
+      <path id="lash-closed" fill="url(#g-lash)" d="M388 571C383 575 378 579 372 583C368 585 365 587 362 589C328 604 290 611 250 610C224 610 199 606 177 598C171 596 165 593 160 591C155 589 150 586 146 584C135 578 125 571 116 563C98 562 81 557 66 546C71 564 80 576 93 583C92 584 91 585 90 585C77 591 63 594 49 593C62 606 83 612 105 610C99 623 89 633 76 640C102 643 127 637 146 626C162 633 179 638 197 641C214 644 231 645 248 645C308 644 358 616 388 571Z"/>
+      <path id="lash-joy" fill="url(#g-lash)" d="M388 600C381 582 372 569 361 559C368 561 374 564 380 568C353 533 309 513 259 513C221 513 187 524 159 542C147 542 135 538 125 530C127 542 132 552 140 559C122 575 106 589 94 603C82 606 68 605 54 598C61 611 72 620 86 625C97 630 110 639 122 652C146 599 198 565 262 563C314 562 356 575 388 600Z"/>
+      <!-- the line each lid follows, and the lower lid: only used to bend one drawing into the next -->
+      <g fill="none" stroke="#0a8" stroke-width="2">
+        <path id="lid-open" d="M58 540C96 540 116 526 146 494C178 460 226 434 280 434C324 434 360 456 386 486"/>
+        <path id="lid-half" d="M58 590C90 590 116 572 150 552C186 532 230 524 276 524C318 524 356 530 386 544"/>
+        <path id="lid-closed" d="M58 582C92 582 118 594 150 608C184 622 214 626 248 626C304 626 356 604 386 574"/>
+        <path id="lid-low" d="M58 566C90 590 130 640 198 668C240 684 316 688 350 664C370 650 380 620 386 590"/>
+        <path id="lid-joy" d="M58 608C92 610 112 598 144 576C178 552 218 538 262 538C312 538 356 558 386 590"/>
+      </g>
+    </g>
+    <path id="crease" fill="#9b5552" d="M244 388C274 377 325 379 368 421C355 418 340 410 324 400C300 388 271 386 244 388Z"/>
+    <path id="brow" fill="#63394f" d="M130 322C158 272 208 248 258 249C286 250 306 257 318 270C300 266 278 265 256 267C212 270 166 286 130 322Z"/>
+  </g>
+  <use href="#right-eye" transform="matrix(-1 0 0 1 1024 0)"/>
+  <g id="lamps">
+    <ellipse id="shine" fill="#fffafd" cx="242" cy="502" rx="37" ry="32" transform="rotate(-25 242 502)"/>
+    <g id="glint" fill="#f6e4fa"><circle cx="299" cy="506" r="9"/><circle cx="345" cy="608" r="10"/></g>
+  </g>
+  <use href="#lamps" x="472"/>
+
+  <ellipse id="nose" fill="#f0a698" cx="512" cy="647" rx="5.5" ry="7"/>
+  <path id="strokes" fill="none" stroke="#fb9296" stroke-width="12" stroke-linecap="round" d="M206 721L183 758M245 719L219 760M283 721L260 758"/>
+  <use href="#strokes" x="558"/>
+
+  <g id="mouth-open">
+    <path id="mouth-open-line" fill="#73303a" d="M512 712C549 712 583 716 603 722C616 726 621 734 621 746C621 778 609 808 583 836C563 857 539 867 513 867C485 867 461 857 441 835C419 810 407 778 407 744C407 732 412 725 425 721C447 715 479 712 512 712Z"/>
+    <path id="mouth-open-in" fill="#b84e59" d="M512 718C549 718 579 723 595 730C606 735 610 742 610 752C611 783 602 811 579.5 835C561 855 538 864.5 513 864.5C487 864.5 463 855 444.5 834C425 810 417.5 783 418 752C418 740 422 733 433 729C453 722 481 718 512 718Z"/>
+    <path id="mouth-open-tongue" fill="url(#g-tongue)" clip-path="url(#c-open)" d="M410 794C432 758 468 741 513 741C557 741 594 756 620 788L620 878L410 878Z"/>
+  </g>
+  <g id="mouth-joy" display="none">
+    <path id="mouth-joy-line" fill="#73303a" d="M512 682C551.6 682 591.2 686.2 613.2 692.6C628.6 696.8 635.2 706.4 635.2 721.2C635.2 766.8 620.9 811.3 591.2 847.4C569.2 872.8 542.8 883.4 513.1 883.4C483.4 883.4 455.9 872.8 433.9 847.4C404.2 812.4 388.8 765.7 388.8 720.2C388.8 705.3 396.5 695.8 411.9 691.5C435 685.2 472.4 682 512 682Z"/>
+    <path id="mouth-joy-in" fill="#b84e59" d="M512 688.9C550.9 688.9 586.5 693.1 605.4 699.5C618.8 703.8 623.2 711.2 623.2 725.1C624.3 769.9 614.3 811.5 588.2 845.6C567.6 870.1 542 881.3 513.1 881.3C484.2 881.3 457.5 870.1 436.9 845.6C409.7 811.5 400.2 768.8 400.8 724C400.8 711.2 406.4 702.7 419.7 698.5C439.7 692.1 474.2 688.9 512 688.9Z"/>
+    <path id="mouth-joy-tongue" fill="url(#g-tongue)" clip-path="url(#c-joy)" d="M394.1 802.4C414.1 759.8 458.6 733.1 513.1 733.1C566.5 733.1 609.9 757.6 631 796L631 896.2L394.1 896.2Z"/>
+  </g>
+  <g id="mouth-wow" display="none">
+    <path id="mouth-wow-line" fill="#73303a" d="M512 722C540 722 558 746 558 778C558 812 540 836 512 836C484 836 466 812 466 778C466 746 484 722 512 722Z"/>
+    <path id="mouth-wow-in" fill="#b84e59" d="M512 730C535 730 548 750 548 779C548 810 534 832 512 832C490 832 476 810 476 779C476 750 489 730 512 730Z"/>
+    <path id="mouth-wow-tongue" fill="url(#g-tongue)" clip-path="url(#c-wow)" d="M470 820C480 800 494 792 512 792C530 792 544 800 554 820L554 844L470 844Z"/>
+  </g>
+  <path id="mouth-worry-line" display="none" fill="none" stroke="#73303a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M449 765C457 748 474 746 484 758C494 770 508 770 517 758C526 746 542 746 551 757C558 766 568 766 575 757"/>
+  <path id="mouth-sleep-line" display="none" fill="none" stroke="#73303a" stroke-width="8" stroke-linecap="round" d="M481 753C492 768 532 768 543 753"/>
+  <g id="mouth-sip" display="none">
+    <path id="mouth-sip-line" fill="#73303a" d="M512 734C520 728 539 731 539 755C539 774 528 784 512 784C496 784 485 774 485 755C485 731 504 728 512 734Z"/>
+    <path id="mouth-sip-in" fill="#b84e59" d="M512 743C518 738 531 740 531 755C531 769 523 776 512 776C501 776 493 769 493 755C493 740 506 738 512 743Z"/>
+    <path id="mouth-sip-tongue" fill="url(#g-tongue)" clip-path="url(#c-sip)" d="M488 767C496 758 528 758 536 767L536 790L488 790Z"/>
+  </g>
+</svg>

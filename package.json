@@ -1,26 +1,36 @@
 {
-  "name": "portfolio",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "gsap": "^3.12.7",
-    "lenis": "^1.3.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "simple-icons": "^16.19.0",
-    "use-scramble": "^2.2.15"
-  },
-  "devDependencies": {
-    "@fontsource/jetbrains-mono": "^5.1.0",
-    "@fontsource/space-grotesk": "^5.1.1",
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.3.5"
-  }
+	"name": "vinokurov-portfolio",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev --port 4610",
+		"build": "vite build",
+		"preview": "vite preview --port 4610",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest --run --coverage",
+		"e2e": "vite build && playwright test"
+	},
+	"dependencies": {
+		"@fontsource-variable/geologica": "^5.3.1",
+		"three": "^0.188.0"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@types/node": "^26.6.12",
+		"@types/three": "^0.188.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.5",
+		"vitest": "^5.1.2"
+	}
 }
